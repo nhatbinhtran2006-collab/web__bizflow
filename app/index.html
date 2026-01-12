@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>BizFlow | Đăng nhập</title>
+<style>
+*{
+    margin:0;padding:0;box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif
+}
+body{
+    height:100vh;
+    background:linear-gradient(135deg,#1e3c72,#2a5298);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* CARD */
+.container{
+    background:#fff;
+    width:380px;
+    border-radius:18px;
+    padding:30px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.25);
+    animation:fade 0.6s ease;
+}
+@keyframes fade{
+    from{opacity:0;transform:translateY(20px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+h1{
+    text-align:center;
+    color:#1e3c72;
+    margin-bottom:5px;
+}
+p{
+    text-align:center;
+    font-size:14px;
+    color:#666;
+    margin-bottom:25px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-bottom:12px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    font-size:14px;
+}
+input:focus{
+    outline:none;
+    border-color:#1e3c72;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#1e3c72;
+    color:white;
+    font-size:15px;
+    cursor:pointer;
+}
+button:hover{
+    background:#2a5298;
+}
+
+.links{
+    text-align:center;
+    margin-top:15px;
+    font-size:14px;
+}
+.links a{
+    color:#1e3c72;
+    cursor:pointer;
+    text-decoration:none;
+}
+.links a:hover{
+    text-decoration:underline;
+}
+
+/* HIDE */
+.hidden{display:none}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LOGIN -->
+    <div id="login">
+        <h1>BizFlow</h1>
+        <p>Chuyển đổi số cho hộ kinh doanh</p>
+
+        <input id="loginEmail" placeholder="Email">
+        <input id="loginPass" type="password" placeholder="Mật khẩu">
+
+        <button onclick="login()">Đăng nhập</button>
+
+        <div class="links">
+            <a onclick="show('register')">Đăng ký</a> ·
+            <a onclick="show('forgot')">Quên mật khẩu?</a>
+        </div>
+    </div>
+
+    <!-- REGISTER -->
+    <div id="register" class="hidden">
+        <h1>Đăng ký</h1>
+        <p>Tạo tài khoản BizFlow</p>
+
+        <input id="regEmail" placeholder="Email">
+        <input id="regPass" type="password" placeholder="Mật khẩu">
+
+        <button onclick="register()">Tạo tài khoản</button>
+
+        <div class="links">
+            <a onclick="show('login')">Quay lại đăng nhập</a>
+        </div>
+    </div>
+
+    <!-- FORGOT -->
+    <div id="forgot" class="hidden">
+        <h1>Quên mật khẩu</h1>
+        <p>Demo – không gửi email thật</p>
+
+        <input placeholder="Nhập email của bạn">
+
+        <button onclick="alert('Mật khẩu đã được reset (demo)')">Xác nhận</button>
+
+        <div class="links">
+            <a onclick="show('login')">Quay lại đăng nhập</a>
+        </div>
+    </div>
+
+</div>
+
+<script>
+function show(id){
+    ["login","register","forgot"].forEach(i=>{
+        document.getElementById(i).classList.add("hidden")
+    });
+    document.getElementById(id).classList.remove("hidden");
+}
+
+function register(){
+    if(!regEmail.value || !regPass.value){
+        alert("Nhập đầy đủ thông tin!");
+        return;
+    }
+    localStorage.setItem("userEmail",regEmail.value);
+    alert("Đăng ký thành công! Hãy đăng nhập");
+    show("login");
+}
+
+function login(){
+    if(!loginEmail.value){
+        alert("Nhập email!");
+        return;
+    }
+    localStorage.setItem("userEmail",loginEmail.value);
+    window.location.href="dashboard.html";
+}
+</script>
+
+</body>
+</html>
